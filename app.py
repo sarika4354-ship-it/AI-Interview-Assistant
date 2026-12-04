@@ -12,17 +12,10 @@ with st.sidebar:
         st.write("Year: 3rd Year")
         st.write("College: Sethu Institute of Technology")
         st.write("*Self Introduction:*")
-        st.write("I am a third-year B.Tech Artificial Intelligence "
-            "and Data Science student interested in Python, "
-            "Artificial Intelligence and Machine Learning. "
-            "I enjoy developing innovative projects and "
-            "improving my technical skills.")
+        st.write("I am a third-year B.Tech Artificial Intelligence ""and Data Science student interested in Python, ""Artificial Intelligence and Machine Learning. ""I enjoy developing innovative projects and ""improving my technical skills.")
     with st.expander("Tab 2 - Project Description", expanded=False):
         st.write("*AI Interview Assistant*")
-        st.write("This project is an AI-powered interview assistant "
-            "developed using Python, Streamlit and Groq API. "
-            "It generates technical interview questions based "
-            "on the selected job role and difficulty level.")
+        st.write("This project is an AI-powered interview assistant ""developed using Python, Streamlit and Groq API. ""It generates technical interview questions based ""on the selected job role and difficulty level.")
 key = st.secrets["GROQ_API_KEY"]
 client = Groq(api_key = key)
 model_choice = st.radio( "Select AI Model", ["OpenAI GPT-OSS 120B","OpenAI GPT-OSS 20B","Qwen 3.8 27B"])
