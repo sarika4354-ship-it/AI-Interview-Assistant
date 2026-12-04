@@ -22,14 +22,13 @@ model_choice = st.radio( "Select AI Model", ["OpenAI GPT-OSS 120B","OpenAI GPT-O
 model_options = {"OpenAI GPT-OSS 120B": "openai/gpt-oss-120b","OpenAI GPT-OSS 20B": "openai/gpt-oss-20b","Qwen 3.8 27B": "qwen/qwen3.8-27b"}
 selected_model = model_options[model_choice]
 prompt = (f"Generate 5 technical interview questions for the role of {role}. "f"The difficulty level should be {difficulty}. "f"Arrange the questions according to the selected difficulty level.")
-if st.button("generate response"):
+if st.button("Generate Response"):
     with st.spinner("Generating interview questions... Please wait"):
-  response = client.chat.completions.create(
-    model = selected_model,
-    messages = [{"role":"system","content":"you are a 10 years experienced Technical interviewer"},
-                {"role":"user","content":prompt}],
-    temperature=0.7)
-  output = response.choices[0].message.content
-  st.subheader("Generated Interview Questions")
-  st.write(output)
-  
+        response = client.chat.completions.create(
+            model=selected_model,
+            messages=[{"role": "system","content": "You are a 10 years experienced Technical interviewer"},{"role": "user","content": prompt}],
+            temperature=0.7
+        )
+        output = response.choices[0].message.content
+        st.subheader("Generated Interview Questions")
+        st.write(output)
